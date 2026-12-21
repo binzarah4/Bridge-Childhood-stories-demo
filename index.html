@@ -6,69 +6,160 @@
 <title>BRIDGE Stories - Concept Prototype</title>
 <style>
 :root{
-  --blue:#2b6cdf; --blue-d:#1d4fa8; --ink:#1b2430; --muted:#5b6675;
-  --bg:#f5f8ff; --card:#ffffff; --line:#dfe6f3; --ok:#1f9d55; --bad:#d64545; --sun:#ffb703;
+  --red:#ff4757; --red-d:#d92b3d; --yellow:#ffd93d; --blue:#4dabf7; --blue-d:#1c7ed6;
+  --green:#51cf66; --green-d:#2f9e44; --purple:#9775fa; --orange:#ff922b; --pink:#ff6b9d;
+  --ink:#2b2d42; --cream:#fff8e7;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-.banner{background:#fff3cd;color:#6b5200;font-size:13px;padding:8px 14px;text-align:center;border-bottom:1px solid #f0dc9a}
-header{background:linear-gradient(135deg,var(--blue),#5aa0ff);color:#fff;padding:22px 16px 10px}
-header h1{margin:0;font-size:26px}
-header p{margin:4px 0 12px;opacity:.95}
-nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;background:linear-gradient(135deg,var(--blue),#5aa0ff)}
-nav button{flex:0 0 auto;border:0;background:rgba(255,255,255,.18);color:#fff;padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
-nav button.active{background:#fff;color:var(--blue-d);font-weight:700}
-main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+body{
+  margin:0;color:var(--ink);line-height:1.5;
+  font-family:"Baloo 2","Fredoka","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+  background-color:var(--cream);
+  background-image:radial-gradient(#ffe3a3 2px,transparent 2px),radial-gradient(#ffd0d6 2px,transparent 2px);
+  background-size:36px 36px;background-position:0 0,18px 18px;
+}
+.banner{background:var(--ink);color:#fff;font-size:13px;padding:7px 12px;text-align:center}
+header{
+  background:var(--red);color:#fff;text-align:center;padding:18px 12px 12px;position:relative;overflow:hidden;
+  border-bottom:6px solid var(--yellow);
+}
+header .mascot{font-size:54px;display:inline-block;animation:bounce 1.4s ease-in-out infinite}
+header h1{margin:0;font-size:38px;letter-spacing:1px;text-shadow:3px 3px 0 var(--red-d)}
+header h1 span:nth-child(1){color:#fff}header h1 span:nth-child(2){color:var(--yellow)}
+header p{margin:6px 0 4px;font-size:17px}
+.floaty{position:absolute;font-size:30px;opacity:.9;animation:float 6s ease-in-out infinite}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:var(--yellow);justify-content:safe center;
+  border-bottom:5px solid var(--orange);position:sticky;top:0;z-index:20}
+nav button{
+  flex:0 0 auto;border:3px solid var(--ink);color:#fff;padding:8px 14px;border-radius:16px;font:inherit;font-size:16px;
+  font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s;
+}
+nav button:nth-child(1){background:var(--red)}nav button:nth-child(2){background:var(--blue)}
+nav button:nth-child(3){background:var(--green)}nav button:nth-child(4){background:var(--purple)}
+nav button:nth-child(5){background:var(--orange)}nav button:nth-child(6){background:var(--pink)}
+nav button:nth-child(7){background:var(--ink)}
+nav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+nav button.active{outline:4px solid #fff;transform:scale(1.07)}
+main{max-width:900px;margin:0 auto;padding:18px 12px 60px}
 section{display:none}
-section.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
-h2{margin:0 0 8px;font-size:21px}
-h3{margin:14px 0 6px;font-size:17px}
-.muted{color:var(--muted);font-size:14px}
-.pill{display:inline-block;background:#e8f0ff;color:var(--blue-d);border-radius:999px;padding:3px 10px;font-size:12px;margin-right:6px}
-.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
-.btn:hover{background:var(--blue-d)}
-.btn.ghost{background:#e8f0ff;color:var(--blue-d)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+section.active{display:block;animation:pop .35s ease}
+.card{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:18px;margin-bottom:18px;box-shadow:0 6px 0 var(--ink)}
+.card.r{border-color:var(--red);box-shadow:0 6px 0 var(--red)}
+.card.b{border-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d)}
+.card.g{border-color:var(--green-d);box-shadow:0 6px 0 var(--green-d)}
+.card.y{border-color:var(--orange);box-shadow:0 6px 0 var(--orange);background:#fffbe6}
+h2{margin:0 0 8px;font-size:26px;color:var(--red-d)}
+h3{margin:10px 0 4px;font-size:19px}
+.muted{color:#5c6070;font-size:14px}
+.pill{display:inline-block;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-right:6px}
+.p-red{background:var(--red)}.p-blue{background:var(--blue-d)}.p-green{background:var(--green-d)}.p-purple{background:var(--purple)}
+.btn{
+  background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 18px;font:inherit;font-size:17px;
+  font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .1s
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:var(--blue-d)}.btn.green{background:var(--green-d)}.btn.yellow{background:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.levels button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
-.levels button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.scene{border-radius:16px;padding:26px 18px;text-align:center;background:linear-gradient(180deg,#bfe3ff,#fff4d6);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.scene .emoji{font-size:64px;line-height:1.2}
-.scene p{font-size:19px;max-width:560px;margin:12px 0 0}
-.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
-.dots i{width:9px;height:9px;border-radius:50%;background:#cbd6ea}
-.dots i.on{background:var(--blue)}
-input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-label{display:block;font-size:14px;margin:10px 0 4px;color:var(--muted)}
-.comment{border-top:1px solid var(--line);padding:10px 0}
-.comment b{font-size:14px}
-.comment small{color:var(--muted)}
-.qbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.levels button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
+.levels button.on{background:var(--green);}
+input,textarea,select{width:100%;padding:10px;border:3px solid var(--ink);border-radius:14px;font:inherit;background:#fff}
+label{display:block;font-size:14px;margin:10px 0 4px;font-weight:700}
+.tag{font-size:12px;color:#6b5200;background:#ffe9a8;border:2px solid var(--orange);border-radius:8px;padding:1px 6px}
+
+/* STORY MOVIE */
+.movie{border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#000}
+.stage{position:relative;height:320px;overflow:hidden;background:linear-gradient(#7ad0ff 0%,#c9f0ff 62%,#fff4cc 100%)}
+.stage .sun{position:absolute;right:16px;top:8px;font-size:52px;animation:spin 20s linear infinite}
+.stage .cloud{position:absolute;font-size:50px;opacity:.95}
+.stage .c1{top:20px;animation:drift 26s linear infinite;left:-60px}
+.stage .c2{top:60px;animation:drift 38s linear infinite;left:-60px;animation-delay:-12s;font-size:38px}
+.stage .bankL{position:absolute;left:0;bottom:0;width:20%;height:112px;background:var(--green);border-top:6px solid var(--green-d);border-radius:0 26px 0 0}
+.stage .bankR{position:absolute;right:0;bottom:0;width:20%;height:112px;background:var(--green);border-top:6px solid var(--green-d);border-radius:26px 0 0 0}
+.stage .river{position:absolute;left:0;right:0;bottom:0;height:76px;background:repeating-linear-gradient(90deg,#2f9bff 0 40px,#4dabf7 40px 80px);border-top:5px solid #1c7ed6;z-index:1;
+  animation:wave 3s linear infinite;background-size:80px 100%}
+.stage .tree{position:absolute;right:3%;bottom:96px;font-size:84px;z-index:2}
+.stage .mangoes{position:absolute;right:-6px;top:8px;font-size:26px;animation:wiggle 1.6s ease-in-out infinite}
+.stage .croc{position:absolute;font-size:56px;z-index:2;transition:all 1.4s ease;opacity:0;bottom:22px}
+.stage .k1{left:24%}.stage .k2{left:37%}.stage .k3{left:50%}.stage .k4{left:63%}
+.stage[data-s="1"] .croc{opacity:1;animation:bob 2s ease-in-out infinite}
+.stage[data-s="1"] .k1{bottom:6px;left:30%}.stage[data-s="1"] .k2{bottom:34px;left:42%}
+.stage[data-s="1"] .k3{bottom:10px;left:55%}.stage[data-s="1"] .k4{bottom:30px;left:70%}
+.stage[data-s="2"] .croc,.stage[data-s="3"] .croc,.stage[data-s="4"] .croc,.stage[data-s="5"] .croc{opacity:1;bottom:22px}
+.stage[data-s="2"] .croc{animation:bob 1.2s ease-in-out infinite}
+.stage .jackal{position:absolute;left:6%;bottom:108px;font-size:64px;z-index:4;cursor:pointer;
+  transition:left 4s linear,bottom 1s ease;transform-origin:bottom center}
+.stage[data-s="0"] .jackal{animation:wiggle 1.2s ease-in-out infinite}
+.stage[data-s="3"] .jackal{left:74%;bottom:76px;animation:hop .45s ease-in-out infinite alternate}
+.stage[data-s="4"] .jackal{left:79%;bottom:108px;transition:left 1s ease;animation:bounce 1s ease-in-out infinite}
+.stage[data-s="5"] .jackal{left:79%;bottom:108px;animation:bounce 1s ease-in-out infinite}
+.stage .bubble{position:absolute;z-index:6;left:50%;top:14px;transform:translateX(-50%);background:#fff;border:4px solid var(--ink);
+  border-radius:18px;padding:6px 14px;font-weight:700;font-size:17px;max-width:90%;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.stage .bigsign{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.55);font-size:60px;font-weight:800;color:var(--red);text-shadow:4px 4px 0 var(--yellow)}
+.stage[data-s="5"] .bigsign{display:flex;animation:pop .5s ease}
+.bigsign small{font-size:15px;color:var(--ink);text-shadow:none;margin-top:4px}
+.caption{background:var(--ink);color:#fff;padding:10px 14px;font-size:17px;min-height:68px;text-align:center}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:10px;background:var(--yellow)}
+.dots{display:flex;gap:6px;justify-content:center;flex:1 1 100%}
+.dots i{width:30px;height:12px;border-radius:8px;background:#fff;border:2px solid var(--ink);cursor:pointer}
+.dots i.on{background:var(--red)}
+#realVideo{display:none;width:100%;background:#000}
+.react{display:flex;gap:10px;flex-wrap:wrap}
+.react button{border:3px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:18px;cursor:pointer;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.react button:active{transform:translateY(2px)}
+.comment{border-top:3px dashed #ddd;padding:10px 0}
+
+/* PUZZLE */
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fffbe6;border:3px solid var(--orange);border-radius:16px;padding:8px 12px;margin-bottom:10px;font-weight:700}
+.qbox{border:3px solid var(--ink);border-radius:18px;padding:12px;margin-bottom:12px;background:#f7fcff}
 .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.opts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px}
-.opts button.right{background:#dff5e8;border-color:var(--ok)}
-.opts button.wrong{background:#fde3e3;border-color:var(--bad)}
-.ans{width:160px;text-transform:lowercase;letter-spacing:2px}
-.ok{color:var(--ok);font-weight:700}
-.bad{color:var(--bad);font-weight:700}
+.opts button,.tiles button{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:8px 16px;cursor:pointer;font:inherit;font-size:19px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.opts button:active,.tiles button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opts button.right{background:var(--green)}
+.opts button.wrong{background:#ffb3ba;animation:shake .4s}
+.slots{display:flex;gap:6px;margin:8px 0}
+.slots span{width:40px;height:46px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;text-transform:uppercase}
+.slots.done span{background:var(--green)}
+.slots.bad{animation:shake .4s}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tiles button{text-transform:uppercase;min-width:46px}
+.tiles button:disabled{opacity:.3}
+.ans{width:170px;text-transform:lowercase;letter-spacing:3px;font-size:18px}
+.ok{color:var(--green-d);font-weight:800}.bad{color:var(--red-d);font-weight:800}
+.fall{position:fixed;top:-30px;z-index:99;font-size:28px;pointer-events:none;animation:fall 1.8s linear forwards}
+
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-th{background:#eef4ff}
-.avatar{font-size:34px}
-.tag{font-size:12px;color:#6b5200;background:#fff3cd;border-radius:6px;padding:2px 6px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 14px}
-ul.clean{padding-left:20px;margin:6px 0}
+th,td{border:3px solid var(--ink);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--yellow)}
+.avatar{font-size:44px}
+ul.clean{padding-left:22px;margin:6px 0}
+footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
+
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{left:110%}}
+@keyframes wave{to{background-position:80px 0}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hop{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-34px) rotate(8deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (max-width:520px){header h1{font-size:30px}.stage{height:280px}.stage .jackal{font-size:52px}.stage .croc{font-size:44px}.stage .tree{font-size:66px}}
 </style>
 </head>
 <body>
 
-<div class="banner">Unofficial concept prototype made for the APU Internship Pitch Challenge. All content is sample content. Not affiliated with or built by Suzu Trade Japan.</div>
-
 <header>
-  <h1>BRIDGE Stories 🌉</h1>
-  <p>Kids in Japan meet the world through stories told by students from many countries.</p>
+  <span class="floaty" style="left:6%;top:14px">⭐</span>
+  <span class="floaty" style="right:7%;top:20px;animation-delay:-2s">🎈</span>
+  <span class="floaty" style="left:20%;bottom:6px;animation-delay:-4s">🌈</span>
+  <div class="mascot">🦊</div>
+  <h1><span>BRIDGE</span> <span>Stories</span> 🌉</h1>
+  <p>Meet the world through stories, games and new friends!</p>
 </header>
 <nav id="nav"></nav>
 
@@ -76,31 +167,32 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <!-- HOME -->
 <section id="home" class="active">
-  <div class="card">
-    <h2>The idea in one line</h2>
-    <p>Students from around the world share stories from their cultures. Each story becomes a short, credited video for kids. Kids comment, solve a puzzle that only viewers can solve, and the most-loved storyteller joins a small Zoom session to play games and talk with the kids.</p>
+  <div class="card r">
+    <h2>🎉 The idea in one line</h2>
+    <p>Students from around the world share stories from their cultures. Each story becomes a short, credited story movie for kids. Kids comment, solve a puzzle that only viewers can solve, and the most-loved storyteller joins a small Zoom session to play games and talk with the kids.</p>
     <div class="row">
-      <button class="btn" data-go="story">Watch this week's story</button>
-      <button class="btn ghost" data-go="zoom">See the Zoom session</button>
+      <button class="btn" data-go="story">▶ Watch this week's story</button>
+      <button class="btn blue" data-go="puzzle">🧩 Play the puzzle</button>
+      <button class="btn green" data-go="zoom">💻 Zoom session</button>
     </div>
   </div>
 
-  <div class="card">
-    <h2>This week</h2>
+  <div class="card b">
+    <h2>📅 This week</h2>
     <div class="grid">
-      <div><span class="pill">Story</span><h3>The Jackal and the Crocodiles</h3><p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Told by Tanisha, Bangladesh.</p></div>
-      <div><span class="pill">Puzzle</span><h3>Word Puzzle: River Words</h3><p class="muted">3 levels. Find the secret word in the story to unlock it.</p></div>
-      <div><span class="pill">Zoom</span><h3>Storyteller Session</h3><p class="muted">Small group, games and questions, with a Suzu teacher present.</p></div>
+      <div><span class="pill p-red">Story</span><h3>The Jackal and the Crocodiles</h3><p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Told by Tanisha, Bangladesh.</p></div>
+      <div><span class="pill p-green">Puzzle</span><h3>River Words</h3><p class="muted">3 levels. Find the secret word in the story to unlock it!</p></div>
+      <div><span class="pill p-purple">Zoom</span><h3>Storyteller Session</h3><p class="muted">Small group, games and questions, with a Suzu teacher there.</p></div>
     </div>
   </div>
 
-  <div class="card">
-    <h2>The weekly loop</h2>
+  <div class="card g">
+    <h2>🔁 The weekly loop</h2>
     <ol class="clean">
       <li><b>Collect</b> a story from a student (with permission).</li>
-      <li><b>Produce</b> a short, credited video in 3 English levels. A teacher checks the English.</li>
+      <li><b>Make</b> a short, credited story movie in 3 English levels. A teacher checks the English.</li>
       <li><b>Watch and comment.</b> Kids share what they think.</li>
-      <li><b>Puzzle.</b> A secret word in the video unlocks the weekly puzzle.</li>
+      <li><b>Puzzle.</b> A secret word in the story unlocks the weekly puzzle.</li>
       <li><b>Reward.</b> The most-watched or most-loved storyteller joins a Zoom session.</li>
     </ol>
   </div>
@@ -108,45 +200,63 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <!-- STORY -->
 <section id="story">
-  <div class="card">
-    <h2>The Jackal and the Crocodiles</h2>
+  <div class="card r">
+    <h2>🦊 The Jackal and the Crocodiles</h2>
     <p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Retold by Tanisha, Bangladesh. <span class="tag">Sample text: replace with your own retelling</span></p>
-    <div class="levels row" id="levelBtns"></div>
+    <div class="levels row"><b>Level:</b><span id="levelBtns" class="row"></span></div>
   </div>
 
-  <div class="card">
-    <div class="scene" id="scene"></div>
-    <div class="dots" id="dots"></div>
-    <div class="row" style="justify-content:center">
-      <button class="btn ghost" id="prev">Back</button>
-      <button class="btn ghost" id="speak">🔊 Read aloud</button>
-      <button class="btn" id="next">Next</button>
+  <div class="card y">
+    <div class="movie">
+      <video id="realVideo" controls playsinline></video>
+      <div id="animBox">
+        <div class="stage" id="stage" data-s="0">
+          <div class="sun">☀️</div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+          <div class="bankL"></div><div class="bankR"></div>
+          <div class="tree">🌴<span class="mangoes">🥭🥭</span></div>
+          <div class="croc k1">🐊</div><div class="croc k2">🐊</div><div class="croc k3">🐊</div><div class="croc k4">🐊</div>
+          <div class="river"></div>
+          <div class="jackal" id="jackal" title="Tap me!">🦊</div>
+          <div class="bubble" id="bubble"></div>
+          <div class="bigsign">🌉 BRIDGE<small>This is the secret word for the puzzle!</small></div>
+        </div>
+        <div class="caption" id="caption"></div>
+        <div class="controls">
+          <button class="btn" id="play">▶ Play</button>
+          <button class="btn blue" id="restart">↺ Restart</button>
+          <button class="btn yellow" id="voice">🔊 Voice: on</button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
     </div>
+    <p class="muted">Tap the fox to make him talk! This animated story is a sample. A real recorded story video can replace it (see the README).</p>
   </div>
 
-  <div class="card">
-    <h2>Comments</h2>
-    <p class="muted">Comment questions are moderated by a Suzu teacher. Use a first name only. (In this demo, comments are not saved.)</p>
+  <div class="card b">
+    <h2>💬 React and comment</h2>
+    <div class="react" id="react"></div>
     <p><b>Question of the week:</b> Have you ever solved a problem with a clever idea? Tell us!</p>
+    <p class="muted">A Suzu teacher checks comments. Use a first name only. (In this demo, comments are not saved.)</p>
     <label for="cname">First name</label><input id="cname" maxlength="20" placeholder="e.g. Mia">
     <label for="ctext">Your comment</label><textarea id="ctext" rows="2" maxlength="200" placeholder="Write here"></textarea>
-    <p><button class="btn" id="cpost">Post comment</button></p>
+    <p><button class="btn green" id="cpost">Post comment</button></p>
     <div id="comments"></div>
   </div>
 </section>
 
 <!-- PUZZLE -->
 <section id="puzzle">
-  <div class="card">
-    <h2>Weekly Word Puzzle: River Words</h2>
+  <div class="card g">
+    <h2>🧩 Weekly Word Puzzle: River Words</h2>
     <p class="muted">Only viewers can solve it: the secret word is in the last scene of the story.</p>
     <div id="lock">
       <label for="code">Secret word</label>
-      <div class="row"><input id="code" style="max-width:220px" placeholder="Type the secret word"><button class="btn" id="unlock">Unlock</button></div>
+      <div class="row"><input id="code" style="max-width:240px" placeholder="Type the secret word"><button class="btn" id="unlock">🔓 Unlock</button></div>
       <p id="codeMsg" class="muted"></p>
       <p class="muted"><a href="#" id="skip">Demo shortcut: skip the lock</a></p>
     </div>
     <div id="puzzleArea" style="display:none">
+      <div class="score"><span>⭐ Stars: <span id="stars">0</span></span><span id="badge">Collect stars to earn badges!</span></div>
       <div class="levels row" id="pLevels"></div>
       <div id="pBody" style="margin-top:12px"></div>
     </div>
@@ -155,30 +265,30 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <!-- STORYTELLERS -->
 <section id="tellers">
-  <div class="card">
-    <h2>Meet the storytellers</h2>
-    <p class="muted">Students from different countries share a story and a bit of their background. Every card below other than the first is sample content.</p>
+  <div class="card r">
+    <h2>🌍 Meet the storytellers</h2>
+    <p class="muted">Students from different countries share a story and a bit of their background. Every card other than the first is sample content.</p>
     <div class="grid">
-      <div class="card"><div class="avatar">🧕</div><b>Tanisha</b><br><span class="muted">Bangladesh · studies at APU in Japan</span><p>"I learned Hindi as a child by watching cartoons. I want kids to learn English through stories in the same way."</p><span class="pill">First story</span></div>
+      <div class="card"><div class="avatar">👩‍🎓</div><b>Tanisha</b><br><span class="muted">Bangladesh · studies at APU in Japan</span><p>"I learned Hindi as a child by watching cartoons. I want kids to learn English through stories in the same way."</p><span class="pill p-red">First story</span> <span class="tag">Edit this quote</span></div>
       <div class="card"><div class="avatar">🧑‍🎓</div><b>Sample student</b><br><span class="muted">Country: (sample)</span><p>A folk tale from their country, with a short note on their background.</p><span class="tag">Sample</span></div>
       <div class="card"><div class="avatar">🧑‍🎓</div><b>Sample student</b><br><span class="muted">Country: (sample)</span><p>A story from childhood, told in simple English.</p><span class="tag">Sample</span></div>
     </div>
   </div>
-  <div class="card">
-    <h2>Storyteller of the month 🏆</h2>
+  <div class="card y">
+    <h2>🏆 Storyteller of the month</h2>
     <p>The most-watched or most-loved story earns a Zoom session with the kids. A "teacher's pick" can also be chosen, so storytellers with small networks are not left out.</p>
   </div>
 </section>
 
 <!-- ZOOM -->
 <section id="zoom">
-  <div class="card">
-    <h2>Meet the storyteller on Zoom</h2>
+  <div class="card b">
+    <h2>💻 Meet the storyteller on Zoom</h2>
     <p><b>What happens (30 minutes):</b></p>
     <ul class="clean">
-      <li>The storyteller says hello and tells a short part of the story.</li>
-      <li>Games in small groups: story quiz, "guess the next scene", a word game from the puzzle.</li>
-      <li>Open questions for the storyteller.</li>
+      <li>🗣 The storyteller says hello and tells a short part of the story.</li>
+      <li>🎲 Games in small groups: story quiz, "guess the next scene", a word game from the puzzle.</li>
+      <li>❓ Open questions for the storyteller.</li>
     </ul>
     <p><b>Safety:</b></p>
     <ul class="clean">
@@ -187,8 +297,8 @@ ul.clean{padding-left:20px;margin:6px 0}
       <li>Parents stay nearby for younger kids. No recording or photos without parent consent.</li>
     </ul>
   </div>
-  <div class="card">
-    <h2>Sign up (demo form)</h2>
+  <div class="card g">
+    <h2>🎟 Reserve a seat (demo form)</h2>
     <label for="zp">Parent's name</label><input id="zp">
     <label for="za">Child's age group</label>
     <select id="za"><option>5-7</option><option>8-10</option><option>11-13</option></select>
@@ -202,8 +312,8 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <!-- SHARE -->
 <section id="share">
-  <div class="card">
-    <h2>Share your story</h2>
+  <div class="card r">
+    <h2>📝 Share your story</h2>
     <p class="muted">For university students. Your name, country and background are credited with your story, with your permission.</p>
     <label for="sn">Your first name</label><input id="sn">
     <label for="sc">Country</label><input id="sc">
@@ -217,8 +327,8 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <!-- FANTS -->
 <section id="fants">
-  <div class="card">
-    <h2>How this runs on FANTS</h2>
+  <div class="card y">
+    <h2>🔧 How this runs on FANTS</h2>
     <p>BRIDGE already runs on FANTS, so this prototype shows the experience, not a replacement. Each part can start with features FANTS is known to have. Items marked "to confirm" need checking with Suzu.</p>
     <table>
       <tr><th>Part of the idea</th><th>How to run it</th></tr>
@@ -227,11 +337,11 @@ ul.clean{padding-left:20px;margin:6px 0}
       <tr><td>Weekly puzzle</td><td>Post as an image or PDF. The secret word comes from the video. A linked page can show a playable version (to confirm if links are allowed).</td></tr>
       <tr><td>Zoom session</td><td>Zoom link shared inside BRIDGE. FANTS group-only live streaming is an alternative.</td></tr>
       <tr><td>Storyteller recognition</td><td>Staff post a weekly shout-out. Views or votes (to confirm if FANTS shows view counts).</td></tr>
-      <tr><td>Points and badges</td><td>Start manually. Automatic points only if FANTS supports them (to confirm).</td></tr>
+      <tr><td>Stars and badges</td><td>Start manually. Automatic points only if FANTS supports them (to confirm).</td></tr>
     </table>
   </div>
-  <div class="card">
-    <h2>Rough plan</h2>
+  <div class="card g">
+    <h2>🗓 Rough plan</h2>
     <ul class="clean">
       <li><b>Month 1:</b> collect 3-5 stories, get permission, make the first videos.</li>
       <li><b>Month 2:</b> release weekly, run the first Zoom session.</li>
@@ -247,121 +357,226 @@ ul.clean{padding-left:20px;margin:6px 0}
 
 <script>
 (function(){
-var pages=[["home","Home"],["story","Story"],["puzzle","Puzzle"],["tellers","Storytellers"],["zoom","Zoom"],["share","Share a story"],["fants","On FANTS"]];
-var nav=document.getElementById("nav");
+function $(id){return document.getElementById(id)}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+
+/* sound + confetti */
+var actx=null;
+function beep(ok){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type="triangle";o.frequency.value=ok?740:200;g.gain.value=.08;
+    o.connect(g);g.connect(actx.destination);o.start();
+    if(ok){o.frequency.setValueAtTime(980,actx.currentTime+.1)}
+    o.stop(actx.currentTime+(ok?.22:.25));
+  }catch(e){}
+}
+function confetti(n){
+  var em=["🎉","⭐","🌈","🎈","✨","🍬"];
+  for(var i=0;i<(n||24);i++){
+    var s=document.createElement("span");s.className="fall";s.textContent=em[i%em.length];
+    s.style.left=(Math.random()*95)+"vw";s.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},2600)})(s);
+  }
+}
+
+/* navigation */
+var pages=[["home","🏠 Home"],["story","🎬 Story"],["puzzle","🧩 Puzzle"],["tellers","🌍 Storytellers"],["zoom","💻 Zoom"],["share","📝 Share"],["fants","🔧 FANTS"]];
+var nav=$("nav");
 function show(id){
-  pages.forEach(function(p){document.getElementById(p[0]).classList.toggle("active",p[0]===id)});
+  pages.forEach(function(p){$(p[0]).classList.toggle("active",p[0]===id)});
   Array.prototype.forEach.call(nav.children,function(b){b.classList.toggle("active",b.dataset.id===id)});
+  if(id!=="story"){stopPlay()}
   window.scrollTo(0,0);
 }
-pages.forEach(function(p){
-  var b=document.createElement("button");b.textContent=p[1];b.dataset.id=p[0];
-  b.onclick=function(){show(p[0])};nav.appendChild(b);
-});
+pages.forEach(function(p){var b=document.createElement("button");b.textContent=p[1];b.dataset.id=p[0];b.onclick=function(){show(p[0])};nav.appendChild(b)});
 Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){show(b.dataset.go)}});
-show("home");
 
-/* STORY */
+/* STORY MOVIE */
 var levels=["Starter","Explorer","Challenger"];
+var bubbles=["I am so hungry! 🍽️","Yummy mangoes... but crocodiles! 😬","Crocodiles! Line up! 📣","1... 2... 3... 4...","Thank you for the bridge! 😄","The secret word is BRIDGE!"];
 var scenes=[
- {e:"🦊🌴",t:["A jackal is hungry. He lives by a river.","A hungry jackal lived by a big river in Bengal. He wanted something sweet to eat.","Long ago, a hungry jackal lived beside a wide river in Bengal. He was dreaming of something sweet to eat."]},
- {e:"🥭🌊🐊",t:["Look! Mangoes on the other side. But crocodiles are in the river.","On the other side of the river, there were ripe, yellow mangoes. But many crocodiles lived in the water.","Across the river, a tree was full of ripe, golden mangoes. Unfortunately, the water was full of crocodiles, and none of them looked friendly."]},
- {e:"🦊📣🐊",t:["The jackal shouts, \"Crocodiles! The king wants to count you. Line up!\"","The jackal had an idea. \"Crocodiles!\" he shouted. \"The king wants to count everyone. Please line up across the river!\"","Then the jackal had a clever idea. \"Crocodiles!\" he called out. \"The king wants to know how many of you live here. Please line up across the river so I can count!\""]},
- {e:"🐊🐊🐊🦊",t:["The crocodiles line up. The jackal jumps and counts: one, two, three!","The proud crocodiles lined up in a long row. The jackal hopped from back to back, counting, \"One, two, three, four...\"","The proud crocodiles floated side by side in a long, straight line. The jackal hopped lightly from one back to the next, counting aloud, \"One, two, three, four...\""]},
- {e:"🦊🥭😄",t:["The jackal is on the other side! He eats mangoes. \"Thank you for the bridge!\"","At last, the jackal jumped onto the riverbank. He picked a sweet mango and laughed, \"Thank you for being my bridge!\"","At last, the jackal leapt onto the far bank, picked the sweetest mango and laughed, \"Thank you, my friends, for being my bridge!\" The crocodiles realised they had been tricked."]},
- {e:"💡🌉",t:["Use your brain! Secret word: BRIDGE.","The lesson: a clever mind can solve a big problem. Your secret word is BRIDGE.","The lesson: a clever mind can solve a problem that strength cannot. Remember the secret word, BRIDGE. You will need it for this week's puzzle."]}
+ ["A jackal is hungry. He lives by a river.","A hungry jackal lived by a big river in Bengal. He wanted something sweet to eat.","Long ago, a hungry jackal lived beside a wide river in Bengal. He was dreaming of something sweet to eat."],
+ ["Look! Mangoes on the other side. But crocodiles are in the river.","On the other side of the river, there were ripe, yellow mangoes. But many crocodiles lived in the water.","Across the river, a tree was full of ripe, golden mangoes. Unfortunately, the water was full of crocodiles, and none of them looked friendly."],
+ ["The jackal shouts, \"Crocodiles! The king wants to count you. Line up!\"","The jackal had an idea. \"Crocodiles!\" he shouted. \"The king wants to count everyone. Please line up across the river!\"","Then the jackal had a clever idea. \"Crocodiles!\" he called out. \"The king wants to know how many of you live here. Please line up across the river so I can count!\""],
+ ["The crocodiles line up. The jackal jumps and counts: one, two, three!","The proud crocodiles lined up in a long row. The jackal hopped from back to back, counting, \"One, two, three, four...\"","The proud crocodiles floated side by side in a long, straight line. The jackal hopped lightly from one back to the next, counting aloud, \"One, two, three, four...\""],
+ ["The jackal is on the other side! He eats mangoes. \"Thank you for the bridge!\"","At last, the jackal jumped onto the riverbank. He picked a sweet mango and laughed, \"Thank you for being my bridge!\"","At last, the jackal leapt onto the far bank, picked the sweetest mango and laughed, \"Thank you, my friends, for being my bridge!\" The crocodiles realised they had been tricked."],
+ ["Use your brain! Secret word: BRIDGE.","The lesson: a clever mind can solve a big problem. Your secret word is BRIDGE.","The lesson: a clever mind can solve a problem that strength cannot. Remember the secret word, BRIDGE. You will need it for this week's puzzle."]
 ];
-var lvl=0,idx=0;
-var lb=document.getElementById("levelBtns");
-levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.onclick=function(){lvl=i;renderScene();renderLevels()};lb.appendChild(b)});
+var lvl=0,idx=0,playing=false,voiceOn=true,timer=null,cnt=[];
+var stage=$("stage");
+var lb=$("levelBtns");
+levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.onclick=function(){lvl=i;renderLevels();setScene(idx,true)};lb.appendChild(b)});
 function renderLevels(){Array.prototype.forEach.call(lb.children,function(b,i){b.classList.toggle("on",i===lvl)})}
-function renderScene(){
-  var s=scenes[idx];
-  document.getElementById("scene").innerHTML='<div class="emoji">'+s.e+'</div><p>'+s.t[lvl]+'</p>';
-  var d=document.getElementById("dots");d.innerHTML="";
-  scenes.forEach(function(_,i){var x=document.createElement("i");if(i===idx)x.className="on";d.appendChild(x)});
-  document.getElementById("prev").disabled=idx===0;
-  document.getElementById("next").disabled=idx===scenes.length-1;
+var dots=$("dots");
+scenes.forEach(function(_,i){var d=document.createElement("i");d.onclick=function(){setScene(i)};dots.appendChild(d)});
+function clearCounters(){cnt.forEach(clearTimeout);cnt=[]}
+function setScene(i,keep){
+  idx=i;stage.dataset.s=i;
+  $("caption").textContent=scenes[i][lvl];
+  $("bubble").textContent=bubbles[i];
+  Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===i)});
+  clearCounters();
+  if(i===3){["1... 🦘","1... 2... 🦘","1... 2... 3... 🦘","1... 2... 3... 4! 🎯"].forEach(function(t,k){cnt.push(setTimeout(function(){if(idx===3)$("bubble").textContent=t},k*1000+600))})}
+  if(i===5){confetti(28);beep(true)}
+  if(playing&&!keep){schedule()} else if(playing&&keep){schedule()}
+  if(!playing&&voiceOn&&!keep){}
 }
-document.getElementById("prev").onclick=function(){if(idx>0){idx--;renderScene()}};
-document.getElementById("next").onclick=function(){if(idx<scenes.length-1){idx++;renderScene()}};
-document.getElementById("speak").onclick=function(){
-  if(!("speechSynthesis" in window)){alert("Read aloud is not supported in this browser.");return}
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(scenes[idx].t[lvl]);u.lang="en-US";u.rate=0.85;window.speechSynthesis.speak(u);
-};
-renderLevels();renderScene();
+function speak(t){
+  if(!voiceOn||!("speechSynthesis" in window))return;
+  try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;window.speechSynthesis.speak(u)}catch(e){}
+}
+function schedule(){
+  clearTimeout(timer);
+  var t=scenes[idx][lvl];speak(t);
+  var dur=Math.max(5200,t.length*80);
+  timer=setTimeout(function(){
+    if(idx<scenes.length-1){setScene(idx+1)}else{stopPlay();$("play").textContent="↺ Watch again"}
+  },dur);
+}
+function startPlay(){
+  if(idx===scenes.length-1&&$("play").textContent.indexOf("again")>-1){idx=0}
+  playing=true;$("play").textContent="⏸ Pause";setScene(idx);
+}
+function stopPlay(){
+  playing=false;clearTimeout(timer);clearCounters();
+  if("speechSynthesis" in window){try{window.speechSynthesis.cancel()}catch(e){}}
+  if($("play").textContent.indexOf("Pause")>-1)$("play").textContent="▶ Play";
+}
+$("play").onclick=function(){if(playing){stopPlay()}else{startPlay()}};
+$("restart").onclick=function(){stopPlay();setScene(0);$("play").textContent="▶ Play"};
+$("voice").onclick=function(){voiceOn=!voiceOn;$("voice").textContent="🔊 Voice: "+(voiceOn?"on":"off");if(!voiceOn&&"speechSynthesis" in window){try{window.speechSynthesis.cancel()}catch(e){}}};
+var talk=["Hee hee! 😄","I love mangoes! 🥭","Crocodiles are big! 🐊","Be clever! 💡","Hello friend! 👋"];
+$("jackal").onclick=function(){var t=talk[Math.floor(Math.random()*talk.length)];$("bubble").textContent=t;beep(true);speak(t.replace(/[^\w !']/g,""))};
+renderLevels();setScene(0,true);
 
-/* COMMENTS (not saved) */
-var cl=document.getElementById("comments");
-function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+/* optional real video: put story.mp4 next to index.html */
+(function(){
+  var v=$("realVideo");
+  v.addEventListener("loadedmetadata",function(){v.style.display="block";$("animBox").style.display="none"});
+  v.src="story.mp4";
+})();
+
+/* reactions + comments */
+[["👍",12],["❤️",9],["😂",6],["🤩",8]].forEach(function(r){
+  var b=document.createElement("button");var n=r[1];b.textContent=r[0]+" "+n;
+  b.onclick=function(){n++;b.textContent=r[0]+" "+n;beep(true)};$("react").appendChild(b);
+});
+var cl=$("comments");
 function addComment(n,t,note){
   var d=document.createElement("div");d.className="comment";
-  d.innerHTML="<b>"+esc(n)+"</b> <small>"+esc(note)+"</small><div>"+esc(t)+"</div>";
+  d.innerHTML="<b>"+esc(n)+"</b> <small class='muted'>"+esc(note)+"</small><div>"+esc(t)+"</div>";
   cl.insertBefore(d,cl.firstChild);
 }
 addComment("Storyteller (Tanisha)","Thank you for watching! What would you have done to cross the river?","storyteller reply (sample)");
 addComment("Sample child","I liked when the jackal counted the crocodiles!","sample comment");
-document.getElementById("cpost").onclick=function(){
-  var n=document.getElementById("cname").value.trim(),t=document.getElementById("ctext").value.trim();
+$("cpost").onclick=function(){
+  var n=$("cname").value.trim(),t=$("ctext").value.trim();
   if(!n||!t){alert("Please add a name and a comment.");return}
-  addComment(n,t,"just now (demo only)");document.getElementById("ctext").value="";
+  addComment(n,t,"just now (demo only)");$("ctext").value="";confetti(10);beep(true);
 };
 
 /* PUZZLE */
-var pl=0;
-function unlock(){document.getElementById("lock").style.display="none";document.getElementById("puzzleArea").style.display="block";renderPuzzle()}
-document.getElementById("unlock").onclick=function(){
-  var v=document.getElementById("code").value.trim().toLowerCase();
-  if(v==="bridge"){unlock()}else{document.getElementById("codeMsg").textContent="Not quite. Watch the last scene of the story to find the secret word."}
+var stars=0,pl=0,done={};
+function addStar(key){
+  if(done[key])return;done[key]=true;stars++;$("stars").textContent=stars;
+  var b=stars>=12?"🥇 Bridge Builder badge!":stars>=8?"🥈 Story Star badge!":stars>=3?"🥉 River Explorer badge!":"Collect stars to earn badges!";
+  $("badge").textContent=b;
+  if(stars===3||stars===8||stars===12)confetti(40);
+}
+function unlock(){$("lock").style.display="none";$("puzzleArea").style.display="block";confetti(24);beep(true);renderPuzzle()}
+$("unlock").onclick=function(){
+  if($("code").value.trim().toLowerCase()==="bridge"){unlock()}
+  else{$("codeMsg").textContent="Not quite! Watch the last scene of the story to find the secret word.";beep(false)}
 };
-document.getElementById("skip").onclick=function(e){e.preventDefault();unlock()};
-var pb=document.getElementById("pBody"),plb=document.getElementById("pLevels");
-levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.onclick=function(){pl=i;renderPuzzle()};plb.appendChild(b)});
+$("skip").onclick=function(e){e.preventDefault();unlock()};
+var pb=$("pBody"),plb=$("pLevels");
+levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=["🌱 ","🌿 ","🌳 "][i]+l;b.onclick=function(){pl=i;renderPuzzle()};plb.appendChild(b)});
+
+function starter(){
+  pb.innerHTML="<p><b>Starter: tap the right word for the picture!</b></p>";
+  [["🦊",["jackal","mango","river"],"jackal"],["🥭",["river","mango","bridge"],"mango"],["🐊",["crocodile","jackal","mango"],"crocodile"],["🌊",["bridge","river","jackal"],"river"]].forEach(function(q,qi){
+    var box=document.createElement("div");box.className="qbox";
+    box.innerHTML='<div style="font-size:52px">'+q[0]+'</div><div class="opts"></div><div class="res"></div>';
+    q[1].forEach(function(w){
+      var b=document.createElement("button");b.textContent=w;
+      b.onclick=function(){
+        if(w===q[2]){b.className="right";box.querySelector(".res").innerHTML='<span class="ok">Correct! ⭐</span>';addStar("s"+qi);confetti(14);beep(true)}
+        else{b.className="wrong";box.querySelector(".res").innerHTML='<span class="bad">Try again!</span>';beep(false);setTimeout(function(){b.className=""},500)}
+      };
+      box.querySelector(".opts").appendChild(b);
+    });
+    pb.appendChild(box);
+  });
+}
+function explorer(){
+  pb.innerHTML="<p><b>Explorer: tap the letters in the right order!</b></p>";
+  [["river","irver"],["mango","goman"],["jackal","klacja"],["bridge","giberd"]].forEach(function(it,qi){
+    var w=it[0],ans="",used=[];
+    var box=document.createElement("div");box.className="qbox";
+    box.innerHTML='<div class="slots"></div><div class="tiles"></div><p><button class="btn yellow undo">↩ Undo</button> <span class="res"></span></p>';
+    var slots=box.querySelector(".slots"),tiles=box.querySelector(".tiles"),res=box.querySelector(".res");
+    function draw(){
+      slots.innerHTML="";for(var k=0;k<w.length;k++){var s=document.createElement("span");s.textContent=ans[k]||"";slots.appendChild(s)}
+    }
+    draw();
+    it[1].split("").forEach(function(ch,k){
+      var b=document.createElement("button");b.textContent=ch;
+      b.onclick=function(){
+        if(ans.length>=w.length||done["e"+qi])return;
+        ans+=ch;used.push(b);b.disabled=true;draw();
+        if(ans.length===w.length){
+          if(ans===w){slots.classList.add("done");res.innerHTML='<span class="ok">Great! ⭐</span>';addStar("e"+qi);confetti(14);beep(true)}
+          else{slots.classList.add("bad");beep(false);setTimeout(function(){slots.classList.remove("bad");ans="";used.forEach(function(u){u.disabled=false});used=[];draw()},600)}
+        }
+      };
+      tiles.appendChild(b);
+    });
+    box.querySelector(".undo").onclick=function(){
+      if(done["e"+qi]||!used.length)return;
+      ans=ans.slice(0,-1);used.pop().disabled=false;draw();
+    };
+    pb.appendChild(box);
+  });
+}
+function challenger(){
+  pb.innerHTML="<p><b>Challenger: answer the clues!</b></p>";
+  var items=[["The animal with a clever idea (6 letters)","jackal"],["The sweet yellow fruit across the river (5)","mango"],["The crocodiles became a ___ (6)","bridge"],["The jackal lived beside a ___ (5)","river"],["The jackal ___ from back to back (6)","hopped"]];
+  var inputs=[];
+  items.forEach(function(it){
+    var box=document.createElement("div");box.className="qbox";
+    box.innerHTML="<div>"+it[0]+"</div><div class='row' style='margin-top:6px'><input class='ans' autocomplete='off' placeholder='"+it[1].replace(/./g,"_ ")+"'><span class='r'></span></div>";
+    pb.appendChild(box);inputs.push([box.querySelector("input"),box.querySelector(".r"),it[1]]);
+  });
+  var c=document.createElement("button");c.className="btn";c.textContent="✅ Check answers";
+  var sc=document.createElement("p");sc.style.fontWeight="800";
+  c.onclick=function(){
+    var n=0;inputs.forEach(function(x,k){
+      if(x[0].value.trim().toLowerCase()===x[2]){n++;x[1].innerHTML='<span class="ok">✔</span>';addStar("c"+k)}else{x[1].innerHTML='<span class="bad">✘</span>'}
+    });
+    sc.textContent="Score: "+n+" / "+inputs.length+(n===inputs.length?" 🎉 Well done!":"");
+    if(n===inputs.length){confetti(30);beep(true)}else{beep(false)}
+  };
+  pb.appendChild(c);pb.appendChild(sc);
+}
 function renderPuzzle(){
   Array.prototype.forEach.call(plb.children,function(b,i){b.classList.toggle("on",i===pl)});
-  pb.innerHTML="";
-  if(pl===0){
-    pb.innerHTML="<p><b>Starter: pick the right word for the picture.</b></p>";
-    [["🦊",["jackal","mango","river"],"jackal"],["🥭",["river","mango","bridge"],"mango"],["🐊",["crocodile","jackal","mango"],"crocodile"],["🌊",["bridge","river","jackal"],"river"]].forEach(function(q){
-      var box=document.createElement("div");box.className="qbox";
-      box.innerHTML='<div style="font-size:40px">'+q[0]+'</div><div class="opts"></div><div class="res"></div>';
-      var o=box.querySelector(".opts");
-      q[1].forEach(function(w){var b=document.createElement("button");b.textContent=w;b.onclick=function(){
-        if(w===q[2]){b.className="right";box.querySelector(".res").innerHTML='<span class="ok">Correct!</span>'}else{b.className="wrong";box.querySelector(".res").innerHTML='<span class="bad">Try again</span>'}
-      };o.appendChild(b)});
-      pb.appendChild(box);
-    });
-  } else {
-    var items=pl===1?
-      [["Unscramble: IRVER","river"],["Unscramble: GOMAN","mango"],["Unscramble: KLACJA","jackal"],["Unscramble: GIBERD","bridge"]]:
-      [["The animal with a clever idea (6 letters)","jackal"],["The sweet yellow fruit across the river (5)","mango"],["The crocodiles became a ___ (6)","bridge"],["The jackal lived beside a ___ (5)","river"],["The jackal ___ from back to back (6)","hopped"]];
-    pb.innerHTML="<p><b>"+(pl===1?"Explorer: unscramble the words.":"Challenger: answer the clues.")+"</b></p>";
-    var inputs=[];
-    items.forEach(function(it){
-      var box=document.createElement("div");box.className="qbox";
-      box.innerHTML="<div>"+it[0]+"</div><div class='row' style='margin-top:6px'><input class='ans' autocomplete='off'><span class='r'></span></div>";
-      pb.appendChild(box);inputs.push([box.querySelector("input"),box.querySelector(".r"),it[1]]);
-    });
-    var c=document.createElement("button");c.className="btn";c.textContent="Check answers";
-    var sc=document.createElement("p");sc.style.fontWeight="700";
-    c.onclick=function(){var n=0;inputs.forEach(function(x){
-      if(x[0].value.trim().toLowerCase()===x[2]){n++;x[1].innerHTML='<span class="ok">✔</span>'}else{x[1].innerHTML='<span class="bad">✘</span>'}
-    });sc.textContent="Score: "+n+" / "+inputs.length+(n===inputs.length?" 🎉 Well done!":"")};
-    pb.appendChild(c);pb.appendChild(sc);
-  }
+  if(pl===0)starter();else if(pl===1)explorer();else challenger();
 }
 
 /* ZOOM + SHARE (demo only) */
-document.getElementById("zsend").onclick=function(){
-  if(!document.getElementById("zp").value.trim()){alert("Please add a parent's name.");return}
-  document.getElementById("zmsg").textContent="Thank you! In a real version, the teacher would confirm your seat and send the link inside BRIDGE.";
+$("zsend").onclick=function(){
+  if(!$("zp").value.trim()){alert("Please add a parent's name.");return}
+  $("zmsg").textContent="Thank you! In a real version, the teacher would confirm your seat and send the link inside BRIDGE.";confetti(18);beep(true);
 };
-document.getElementById("ssend").onclick=function(){
-  if(!document.getElementById("sn").value.trim()||!document.getElementById("ss").value.trim()){alert("Please add your name and a story.");return}
-  if(!document.getElementById("sk").checked){alert("Please tick the permission box.");return}
-  document.getElementById("smsg").textContent="Thank you! In a real version, a teacher would review your story and contact you about the next steps.";
+$("ssend").onclick=function(){
+  if(!$("sn").value.trim()||!$("ss").value.trim()){alert("Please add your name and a story.");return}
+  if(!$("sk").checked){alert("Please tick the permission box.");return}
+  $("smsg").textContent="Thank you! In a real version, a teacher would review your story and contact you about the next steps.";confetti(18);beep(true);
 };
+
+show("home");
 })();
 </script>
 </body>
