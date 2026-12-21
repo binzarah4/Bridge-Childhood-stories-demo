@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIDGE Stories - Concept Prototype</title>
+<style>
+:root{
+  --blue:#2b6cdf; --blue-d:#1d4fa8; --ink:#1b2430; --muted:#5b6675;
+  --bg:#f5f8ff; --card:#ffffff; --line:#dfe6f3; --ok:#1f9d55; --bad:#d64545; --sun:#ffb703;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.banner{background:#fff3cd;color:#6b5200;font-size:13px;padding:8px 14px;text-align:center;border-bottom:1px solid #f0dc9a}
+header{background:linear-gradient(135deg,var(--blue),#5aa0ff);color:#fff;padding:22px 16px 10px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 12px;opacity:.95}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;background:linear-gradient(135deg,var(--blue),#5aa0ff)}
+nav button{flex:0 0 auto;border:0;background:rgba(255,255,255,.18);color:#fff;padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav button.active{background:#fff;color:var(--blue-d);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+h2{margin:0 0 8px;font-size:21px}
+h3{margin:14px 0 6px;font-size:17px}
+.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;background:#e8f0ff;color:var(--blue-d);border-radius:999px;padding:3px 10px;font-size:12px;margin-right:6px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:#e8f0ff;color:var(--blue-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.levels button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.levels button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.scene{border-radius:16px;padding:26px 18px;text-align:center;background:linear-gradient(180deg,#bfe3ff,#fff4d6);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scene .emoji{font-size:64px;line-height:1.2}
+.scene p{font-size:19px;max-width:560px;margin:12px 0 0}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cbd6ea}
+.dots i.on{background:var(--blue)}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+label{display:block;font-size:14px;margin:10px 0 4px;color:var(--muted)}
+.comment{border-top:1px solid var(--line);padding:10px 0}
+.comment b{font-size:14px}
+.comment small{color:var(--muted)}
+.qbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px}
+.opts button.right{background:#dff5e8;border-color:var(--ok)}
+.opts button.wrong{background:#fde3e3;border-color:var(--bad)}
+.ans{width:160px;text-transform:lowercase;letter-spacing:2px}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:#eef4ff}
+.avatar{font-size:34px}
+.tag{font-size:12px;color:#6b5200;background:#fff3cd;border-radius:6px;padding:2px 6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 14px}
+ul.clean{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+
+<div class="banner">Unofficial concept prototype made for the APU Internship Pitch Challenge. All content is sample content. Not affiliated with or built by Suzu Trade Japan.</div>
+
+<header>
+  <h1>BRIDGE Stories 🌉</h1>
+  <p>Kids in Japan meet the world through stories told by students from many countries.</p>
+</header>
+<nav id="nav"></nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="card">
+    <h2>The idea in one line</h2>
+    <p>Students from around the world share stories from their cultures. Each story becomes a short, credited video for kids. Kids comment, solve a puzzle that only viewers can solve, and the most-loved storyteller joins a small Zoom session to play games and talk with the kids.</p>
+    <div class="row">
+      <button class="btn" data-go="story">Watch this week's story</button>
+      <button class="btn ghost" data-go="zoom">See the Zoom session</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>This week</h2>
+    <div class="grid">
+      <div><span class="pill">Story</span><h3>The Jackal and the Crocodiles</h3><p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Told by Tanisha, Bangladesh.</p></div>
+      <div><span class="pill">Puzzle</span><h3>Word Puzzle: River Words</h3><p class="muted">3 levels. Find the secret word in the story to unlock it.</p></div>
+      <div><span class="pill">Zoom</span><h3>Storyteller Session</h3><p class="muted">Small group, games and questions, with a Suzu teacher present.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The weekly loop</h2>
+    <ol class="clean">
+      <li><b>Collect</b> a story from a student (with permission).</li>
+      <li><b>Produce</b> a short, credited video in 3 English levels. A teacher checks the English.</li>
+      <li><b>Watch and comment.</b> Kids share what they think.</li>
+      <li><b>Puzzle.</b> A secret word in the video unlocks the weekly puzzle.</li>
+      <li><b>Reward.</b> The most-watched or most-loved storyteller joins a Zoom session.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="card">
+    <h2>The Jackal and the Crocodiles</h2>
+    <p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Retold by Tanisha, Bangladesh. <span class="tag">Sample text: replace with your own retelling</span></p>
+    <div class="levels row" id="levelBtns"></div>
+  </div>
+
+  <div class="card">
+    <div class="scene" id="scene"></div>
+    <div class="dots" id="dots"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="prev">Back</button>
+      <button class="btn ghost" id="speak">🔊 Read aloud</button>
+      <button class="btn" id="next">Next</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comments</h2>
+    <p class="muted">Comment questions are moderated by a Suzu teacher. Use a first name only. (In this demo, comments are not saved.)</p>
+    <p><b>Question of the week:</b> Have you ever solved a problem with a clever idea? Tell us!</p>
+    <label for="cname">First name</label><input id="cname" maxlength="20" placeholder="e.g. Mia">
+    <label for="ctext">Your comment</label><textarea id="ctext" rows="2" maxlength="200" placeholder="Write here"></textarea>
+    <p><button class="btn" id="cpost">Post comment</button></p>
+    <div id="comments"></div>
+  </div>
+</section>
+
+<!-- PUZZLE -->
+<section id="puzzle">
+  <div class="card">
+    <h2>Weekly Word Puzzle: River Words</h2>
+    <p class="muted">Only viewers can solve it: the secret word is in the last scene of the story.</p>
+    <div id="lock">
+      <label for="code">Secret word</label>
+      <div class="row"><input id="code" style="max-width:220px" placeholder="Type the secret word"><button class="btn" id="unlock">Unlock</button></div>
+      <p id="codeMsg" class="muted"></p>
+      <p class="muted"><a href="#" id="skip">Demo shortcut: skip the lock</a></p>
+    </div>
+    <div id="puzzleArea" style="display:none">
+      <div class="levels row" id="pLevels"></div>
+      <div id="pBody" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORYTELLERS -->
+<section id="tellers">
+  <div class="card">
+    <h2>Meet the storytellers</h2>
+    <p class="muted">Students from different countries share a story and a bit of their background. Every card below other than the first is sample content.</p>
+    <div class="grid">
+      <div class="card"><div class="avatar">🧕</div><b>Tanisha</b><br><span class="muted">Bangladesh · studies at APU in Japan</span><p>"I learned Hindi as a child by watching cartoons. I want kids to learn English through stories in the same way."</p><span class="pill">First story</span></div>
+      <div class="card"><div class="avatar">🧑‍🎓</div><b>Sample student</b><br><span class="muted">Country: (sample)</span><p>A folk tale from their country, with a short note on their background.</p><span class="tag">Sample</span></div>
+      <div class="card"><div class="avatar">🧑‍🎓</div><b>Sample student</b><br><span class="muted">Country: (sample)</span><p>A story from childhood, told in simple English.</p><span class="tag">Sample</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Storyteller of the month 🏆</h2>
+    <p>The most-watched or most-loved story earns a Zoom session with the kids. A "teacher's pick" can also be chosen, so storytellers with small networks are not left out.</p>
+  </div>
+</section>
+
+<!-- ZOOM -->
+<section id="zoom">
+  <div class="card">
+    <h2>Meet the storyteller on Zoom</h2>
+    <p><b>What happens (30 minutes):</b></p>
+    <ul class="clean">
+      <li>The storyteller says hello and tells a short part of the story.</li>
+      <li>Games in small groups: story quiz, "guess the next scene", a word game from the puzzle.</li>
+      <li>Open questions for the storyteller.</li>
+    </ul>
+    <p><b>Safety:</b></p>
+    <ul class="clean">
+      <li>A Suzu English teacher is in every session, with a university student as co-host.</li>
+      <li>Small groups (about 6-10 kids). The link is shared only inside BRIDGE. Waiting room is on.</li>
+      <li>Parents stay nearby for younger kids. No recording or photos without parent consent.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Sign up (demo form)</h2>
+    <label for="zp">Parent's name</label><input id="zp">
+    <label for="za">Child's age group</label>
+    <select id="za"><option>5-7</option><option>8-10</option><option>11-13</option></select>
+    <label for="zl">English level</label>
+    <select id="zl"><option>Starter</option><option>Explorer</option><option>Challenger</option></select>
+    <p><button class="btn" id="zsend">Reserve a seat</button></p>
+    <p id="zmsg" class="ok"></p>
+    <p class="muted">Nothing is sent or saved in this demo.</p>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section id="share">
+  <div class="card">
+    <h2>Share your story</h2>
+    <p class="muted">For university students. Your name, country and background are credited with your story, with your permission.</p>
+    <label for="sn">Your first name</label><input id="sn">
+    <label for="sc">Country</label><input id="sc">
+    <label for="ss">Your story or tale (a few lines is enough to start)</label><textarea id="ss" rows="4"></textarea>
+    <label><input type="checkbox" id="sk" style="width:auto"> I agree my story, first name and country can be shown on BRIDGE.</label>
+    <p><button class="btn" id="ssend">Submit story</button></p>
+    <p id="smsg" class="ok"></p>
+    <p class="muted">Nothing is sent or saved in this demo. Original stories or traditional folk tales only. Please do not copy books, TV shows or cartoons.</p>
+  </div>
+</section>
+
+<!-- FANTS -->
+<section id="fants">
+  <div class="card">
+    <h2>How this runs on FANTS</h2>
+    <p>BRIDGE already runs on FANTS, so this prototype shows the experience, not a replacement. Each part can start with features FANTS is known to have. Items marked "to confirm" need checking with Suzu.</p>
+    <table>
+      <tr><th>Part of the idea</th><th>How to run it</th></tr>
+      <tr><td>Story video</td><td>Post on the FANTS timeline.</td></tr>
+      <tr><td>Comments</td><td>FANTS timeline comments, moderated by staff.</td></tr>
+      <tr><td>Weekly puzzle</td><td>Post as an image or PDF. The secret word comes from the video. A linked page can show a playable version (to confirm if links are allowed).</td></tr>
+      <tr><td>Zoom session</td><td>Zoom link shared inside BRIDGE. FANTS group-only live streaming is an alternative.</td></tr>
+      <tr><td>Storyteller recognition</td><td>Staff post a weekly shout-out. Views or votes (to confirm if FANTS shows view counts).</td></tr>
+      <tr><td>Points and badges</td><td>Start manually. Automatic points only if FANTS supports them (to confirm).</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Rough plan</h2>
+    <ul class="clean">
+      <li><b>Month 1:</b> collect 3-5 stories, get permission, make the first videos.</li>
+      <li><b>Month 2:</b> release weekly, run the first Zoom session.</li>
+      <li><b>Month 3:</b> review views, comments and attendance, then improve.</li>
+    </ul>
+    <p class="muted">Possible measures: new members per month, views, comments per story, puzzle completions, Zoom attendance, parent feedback.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>BRIDGE Stories is an unofficial concept prototype created for an internship pitch. Sample content only. No personal data is collected.</footer>
+
+<script>
+(function(){
+var pages=[["home","Home"],["story","Story"],["puzzle","Puzzle"],["tellers","Storytellers"],["zoom","Zoom"],["share","Share a story"],["fants","On FANTS"]];
+var nav=document.getElementById("nav");
+function show(id){
+  pages.forEach(function(p){document.getElementById(p[0]).classList.toggle("active",p[0]===id)});
+  Array.prototype.forEach.call(nav.children,function(b){b.classList.toggle("active",b.dataset.id===id)});
+  window.scrollTo(0,0);
+}
+pages.forEach(function(p){
+  var b=document.createElement("button");b.textContent=p[1];b.dataset.id=p[0];
+  b.onclick=function(){show(p[0])};nav.appendChild(b);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){show(b.dataset.go)}});
+show("home");
+
+/* STORY */
+var levels=["Starter","Explorer","Challenger"];
+var scenes=[
+ {e:"🦊🌴",t:["A jackal is hungry. He lives by a river.","A hungry jackal lived by a big river in Bengal. He wanted something sweet to eat.","Long ago, a hungry jackal lived beside a wide river in Bengal. He was dreaming of something sweet to eat."]},
+ {e:"🥭🌊🐊",t:["Look! Mangoes on the other side. But crocodiles are in the river.","On the other side of the river, there were ripe, yellow mangoes. But many crocodiles lived in the water.","Across the river, a tree was full of ripe, golden mangoes. Unfortunately, the water was full of crocodiles, and none of them looked friendly."]},
+ {e:"🦊📣🐊",t:["The jackal shouts, \"Crocodiles! The king wants to count you. Line up!\"","The jackal had an idea. \"Crocodiles!\" he shouted. \"The king wants to count everyone. Please line up across the river!\"","Then the jackal had a clever idea. \"Crocodiles!\" he called out. \"The king wants to know how many of you live here. Please line up across the river so I can count!\""]},
+ {e:"🐊🐊🐊🦊",t:["The crocodiles line up. The jackal jumps and counts: one, two, three!","The proud crocodiles lined up in a long row. The jackal hopped from back to back, counting, \"One, two, three, four...\"","The proud crocodiles floated side by side in a long, straight line. The jackal hopped lightly from one back to the next, counting aloud, \"One, two, three, four...\""]},
+ {e:"🦊🥭😄",t:["The jackal is on the other side! He eats mangoes. \"Thank you for the bridge!\"","At last, the jackal jumped onto the riverbank. He picked a sweet mango and laughed, \"Thank you for being my bridge!\"","At last, the jackal leapt onto the far bank, picked the sweetest mango and laughed, \"Thank you, my friends, for being my bridge!\" The crocodiles realised they had been tricked."]},
+ {e:"💡🌉",t:["Use your brain! Secret word: BRIDGE.","The lesson: a clever mind can solve a big problem. Your secret word is BRIDGE.","The lesson: a clever mind can solve a problem that strength cannot. Remember the secret word, BRIDGE. You will need it for this week's puzzle."]}
+];
+var lvl=0,idx=0;
+var lb=document.getElementById("levelBtns");
+levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.onclick=function(){lvl=i;renderScene();renderLevels()};lb.appendChild(b)});
+function renderLevels(){Array.prototype.forEach.call(lb.children,function(b,i){b.classList.toggle("on",i===lvl)})}
+function renderScene(){
+  var s=scenes[idx];
+  document.getElementById("scene").innerHTML='<div class="emoji">'+s.e+'</div><p>'+s.t[lvl]+'</p>';
+  var d=document.getElementById("dots");d.innerHTML="";
+  scenes.forEach(function(_,i){var x=document.createElement("i");if(i===idx)x.className="on";d.appendChild(x)});
+  document.getElementById("prev").disabled=idx===0;
+  document.getElementById("next").disabled=idx===scenes.length-1;
+}
+document.getElementById("prev").onclick=function(){if(idx>0){idx--;renderScene()}};
+document.getElementById("next").onclick=function(){if(idx<scenes.length-1){idx++;renderScene()}};
+document.getElementById("speak").onclick=function(){
+  if(!("speechSynthesis" in window)){alert("Read aloud is not supported in this browser.");return}
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(scenes[idx].t[lvl]);u.lang="en-US";u.rate=0.85;window.speechSynthesis.speak(u);
+};
+renderLevels();renderScene();
+
+/* COMMENTS (not saved) */
+var cl=document.getElementById("comments");
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function addComment(n,t,note){
+  var d=document.createElement("div");d.className="comment";
+  d.innerHTML="<b>"+esc(n)+"</b> <small>"+esc(note)+"</small><div>"+esc(t)+"</div>";
+  cl.insertBefore(d,cl.firstChild);
+}
+addComment("Storyteller (Tanisha)","Thank you for watching! What would you have done to cross the river?","storyteller reply (sample)");
+addComment("Sample child","I liked when the jackal counted the crocodiles!","sample comment");
+document.getElementById("cpost").onclick=function(){
+  var n=document.getElementById("cname").value.trim(),t=document.getElementById("ctext").value.trim();
+  if(!n||!t){alert("Please add a name and a comment.");return}
+  addComment(n,t,"just now (demo only)");document.getElementById("ctext").value="";
+};
+
+/* PUZZLE */
+var pl=0;
+function unlock(){document.getElementById("lock").style.display="none";document.getElementById("puzzleArea").style.display="block";renderPuzzle()}
+document.getElementById("unlock").onclick=function(){
+  var v=document.getElementById("code").value.trim().toLowerCase();
+  if(v==="bridge"){unlock()}else{document.getElementById("codeMsg").textContent="Not quite. Watch the last scene of the story to find the secret word."}
+};
+document.getElementById("skip").onclick=function(e){e.preventDefault();unlock()};
+var pb=document.getElementById("pBody"),plb=document.getElementById("pLevels");
+levels.forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.onclick=function(){pl=i;renderPuzzle()};plb.appendChild(b)});
+function renderPuzzle(){
+  Array.prototype.forEach.call(plb.children,function(b,i){b.classList.toggle("on",i===pl)});
+  pb.innerHTML="";
+  if(pl===0){
+    pb.innerHTML="<p><b>Starter: pick the right word for the picture.</b></p>";
+    [["🦊",["jackal","mango","river"],"jackal"],["🥭",["river","mango","bridge"],"mango"],["🐊",["crocodile","jackal","mango"],"crocodile"],["🌊",["bridge","river","jackal"],"river"]].forEach(function(q){
+      var box=document.createElement("div");box.className="qbox";
+      box.innerHTML='<div style="font-size:40px">'+q[0]+'</div><div class="opts"></div><div class="res"></div>';
+      var o=box.querySelector(".opts");
+      q[1].forEach(function(w){var b=document.createElement("button");b.textContent=w;b.onclick=function(){
+        if(w===q[2]){b.className="right";box.querySelector(".res").innerHTML='<span class="ok">Correct!</span>'}else{b.className="wrong";box.querySelector(".res").innerHTML='<span class="bad">Try again</span>'}
+      };o.appendChild(b)});
+      pb.appendChild(box);
+    });
+  } else {
+    var items=pl===1?
+      [["Unscramble: IRVER","river"],["Unscramble: GOMAN","mango"],["Unscramble: KLACJA","jackal"],["Unscramble: GIBERD","bridge"]]:
+      [["The animal with a clever idea (6 letters)","jackal"],["The sweet yellow fruit across the river (5)","mango"],["The crocodiles became a ___ (6)","bridge"],["The jackal lived beside a ___ (5)","river"],["The jackal ___ from back to back (6)","hopped"]];
+    pb.innerHTML="<p><b>"+(pl===1?"Explorer: unscramble the words.":"Challenger: answer the clues.")+"</b></p>";
+    var inputs=[];
+    items.forEach(function(it){
+      var box=document.createElement("div");box.className="qbox";
+      box.innerHTML="<div>"+it[0]+"</div><div class='row' style='margin-top:6px'><input class='ans' autocomplete='off'><span class='r'></span></div>";
+      pb.appendChild(box);inputs.push([box.querySelector("input"),box.querySelector(".r"),it[1]]);
+    });
+    var c=document.createElement("button");c.className="btn";c.textContent="Check answers";
+    var sc=document.createElement("p");sc.style.fontWeight="700";
+    c.onclick=function(){var n=0;inputs.forEach(function(x){
+      if(x[0].value.trim().toLowerCase()===x[2]){n++;x[1].innerHTML='<span class="ok">✔</span>'}else{x[1].innerHTML='<span class="bad">✘</span>'}
+    });sc.textContent="Score: "+n+" / "+inputs.length+(n===inputs.length?" 🎉 Well done!":"")};
+    pb.appendChild(c);pb.appendChild(sc);
+  }
+}
+
+/* ZOOM + SHARE (demo only) */
+document.getElementById("zsend").onclick=function(){
+  if(!document.getElementById("zp").value.trim()){alert("Please add a parent's name.");return}
+  document.getElementById("zmsg").textContent="Thank you! In a real version, the teacher would confirm your seat and send the link inside BRIDGE.";
+};
+document.getElementById("ssend").onclick=function(){
+  if(!document.getElementById("sn").value.trim()||!document.getElementById("ss").value.trim()){alert("Please add your name and a story.");return}
+  if(!document.getElementById("sk").checked){alert("Please tick the permission box.");return}
+  document.getElementById("smsg").textContent="Thank you! In a real version, a teacher would review your story and contact you about the next steps.";
+};
+})();
+</script>
+</body>
+</html>
