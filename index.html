@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BRIDGE Stories - Concept Prototype</title>
+<title>BRIDGE Tales - Concept Prototype</title>
 <style>
 :root{
   --red:#ff4757; --red-d:#d92b3d; --yellow:#ffd93d; --blue:#4dabf7; --blue-d:#1c7ed6;
@@ -128,6 +128,7 @@ label{display:block;font-size:14px;margin:10px 0 4px;font-weight:700}
 .tiles button:disabled{opacity:.3}
 .ans{width:170px;text-transform:lowercase;letter-spacing:3px;font-size:18px}
 .ok{color:var(--green-d);font-weight:800}.bad{color:var(--red-d);font-weight:800}
+.stamps{display:flex;gap:10px;flex-wrap:wrap}.stamp{width:84px;height:84px;border:3px dashed #aaa;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#999;text-align:center}.stamp span{font-size:28px}.stamp.on{border:4px solid var(--red);color:var(--red);transform:rotate(-8deg);animation:pop .5s ease;background:#fff5f5}
 .fall{position:fixed;top:-30px;z-index:99;font-size:28px;pointer-events:none;animation:fall 1.8s linear forwards}
 
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -158,8 +159,8 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
   <span class="floaty" style="right:7%;top:20px;animation-delay:-2s">🎈</span>
   <span class="floaty" style="left:20%;bottom:6px;animation-delay:-4s">🌈</span>
   <div class="mascot">🦊</div>
-  <h1><span>BRIDGE</span> <span>Stories</span> 🌉</h1>
-  <p>Meet the world through stories, games and new friends!</p>
+  <h1><span>BRIDGE</span> <span>Tales</span> 🌉</h1>
+  <p>Grandparents' tales from around the world, told to kids in Japan!</p>
 </header>
 <nav id="nav"></nav>
 
@@ -169,7 +170,7 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
 <section id="home" class="active">
   <div class="card r">
     <h2>🎉 The idea in one line</h2>
-    <p>Students from around the world share stories from their cultures. Each story becomes a short, credited story movie for kids. Kids comment, solve a puzzle that only viewers can solve, and the most-loved storyteller joins a small Zoom session to play games and talk with the kids.</p>
+    <p>Each week, a student shares a tale they heard from a grandparent or elder. It becomes a short, credited story movie for kids. Kids comment, solve a puzzle that only viewers can solve, and the most-loved storyteller joins a small Zoom session to play games and talk with the kids.</p>
     <div class="row">
       <button class="btn" data-go="story">▶ Watch this week's story</button>
       <button class="btn blue" data-go="puzzle">🧩 Play the puzzle</button>
@@ -195,11 +196,11 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
   <div class="card g">
     <h2>🔁 The weekly loop</h2>
     <ol class="clean">
-      <li><b>Collect</b> a story from a student (with permission).</li>
+      <li><b>Collect</b> a tale from a student, one they heard from a grandparent or elder (with permission).</li>
       <li><b>Make</b> a short, credited story movie in 3 English levels. A teacher checks the English.</li>
       <li><b>Watch and comment.</b> Kids share what they think.</li>
       <li><b>Puzzle.</b> A secret word in the story unlocks the weekly puzzle.</li>
-      <li><b>Reward.</b> The most-watched or most-loved storyteller joins a Zoom session.</li>
+      <li><b>Reward.</b> Kids collect World Passport stamps, and the most-loved storyteller joins a Zoom session.</li>
     </ol>
   </div>
 </section>
@@ -208,7 +209,7 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
 <section id="story">
   <div class="card r">
     <h2>🦊 The Jackal and the Crocodiles</h2>
-    <p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition. Retold by Tanisha, Bangladesh. <span class="tag">Sample text: replace with your own retelling</span></p>
+    <p class="muted">A Bengal folk tale in the Thakurmar Jhuli tradition, the kind grandmothers tell. Retold by Tanisha, Bangladesh. <span class="tag">Sample text: replace with your own retelling</span></p>
     <div class="levels row"><b>Level:</b><span id="levelBtns" class="row"></span></div>
   </div>
 
@@ -236,6 +237,13 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
       </div>
     </div>
     <p class="muted">Tap the fox to make him talk! This animated story is a sample. A real recorded story video can replace it (see the README).</p>
+  </div>
+
+  <div class="card g" id="passport">
+    <h2>🛂 My World Passport</h2>
+    <p class="muted">Every tale earns a stamp from a new country. Collect 5 stamps to earn a special Zoom session.</p>
+    <div class="stamps" id="stamps"></div>
+    <p id="stampMsg" class="muted">Finish the story to earn your first stamp!</p>
   </div>
 
   <div class="card b">
@@ -290,7 +298,7 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
 <section id="parents">
   <div class="card b">
     <h2>👨‍👩‍👧 For parents and carers</h2>
-    <p>BRIDGE Stories is made for kids, and designed so parents can feel confident and take part.</p>
+    <p>BRIDGE Tales is made for kids, and designed so parents can feel confident and take part.</p>
     <div class="grid">
       <div class="card"><h3>📚 What your child learns</h3><p class="muted">Listening, new words and speaking, through stories and games. Also a look at cultures from around the world.</p></div>
       <div class="card"><h3>🏠 Watch together</h3><p class="muted">Watch the weekly story as a family and talk about the question of the week. Choose the level that suits your child.</p></div>
@@ -359,10 +367,10 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
 <section id="share">
   <div class="card r">
     <h2>📝 Share your story</h2>
-    <p class="muted">For university students. Your name, country and background are credited with your story, with your permission.</p>
+    <p class="muted">For university students. Share a tale you heard from a grandparent or an elder. Your name, country and background are credited with your story, with your permission.</p>
     <label for="sn">Your first name</label><input id="sn">
     <label for="sc">Country</label><input id="sc">
-    <label for="ss">Your story or tale (a few lines is enough to start)</label><textarea id="ss" rows="4"></textarea>
+    <label for="ss">The tale you heard (a few lines is enough to start)</label><textarea id="ss" rows="4"></textarea>
     <label><input type="checkbox" id="sk" style="width:auto"> I agree my story, first name and country can be shown on BRIDGE.</label>
     <p><button class="btn" id="ssend">Submit story</button></p>
     <p id="smsg" class="ok"></p>
@@ -398,7 +406,7 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
 
 </main>
 
-<footer>BRIDGE Stories is an unofficial concept prototype created for an internship pitch. Sample content only. No personal data is collected.</footer>
+<footer>BRIDGE Tales is an unofficial concept prototype created for an internship pitch. Sample content only. No personal data is collected.</footer>
 
 <script>
 (function(){
@@ -449,6 +457,11 @@ var scenes=[
  ["The jackal is on the other side! He eats mangoes. \"Thank you for the bridge!\"","At last, the jackal jumped onto the riverbank. He picked a sweet mango and laughed, \"Thank you for being my bridge!\"","At last, the jackal leapt onto the far bank, picked the sweetest mango and laughed, \"Thank you, my friends, for being my bridge!\" The crocodiles realised they had been tricked."],
  ["Use your brain! Secret word: BRIDGE.","The lesson: a clever mind can solve a big problem. Your secret word is BRIDGE.","The lesson: a clever mind can solve a problem that strength cannot. Remember the secret word, BRIDGE. You will need it for this week's puzzle."]
 ];
+var stampEls=[];
+function giveStamp(){
+  stampEls[0].classList.add("on");
+  $("stampMsg").textContent="Bangladesh stamp collected! 1 of 5. Four more tales to go.";
+}
 var lvl=0,idx=0,playing=false,voiceOn=true,timer=null,cnt=[];
 var stage=$("stage");
 var lb=$("levelBtns");
@@ -464,7 +477,7 @@ function setScene(i,keep){
   Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===i)});
   clearCounters();
   if(i===3){["1... 🦘","1... 2... 🦘","1... 2... 3... 🦘","1... 2... 3... 4! 🎯"].forEach(function(t,k){cnt.push(setTimeout(function(){if(idx===3)$("bubble").textContent=t},k*1000+600))})}
-  if(i===5){confetti(28);beep(true)}
+  if(i===5){confetti(28);beep(true);giveStamp()}
   if(playing&&!keep){schedule()} else if(playing&&keep){schedule()}
   if(!playing&&voiceOn&&!keep){}
 }
@@ -494,6 +507,10 @@ $("restart").onclick=function(){stopPlay();setScene(0);$("play").textContent="�
 $("voice").onclick=function(){voiceOn=!voiceOn;$("voice").textContent="🔊 Voice: "+(voiceOn?"on":"off");if(!voiceOn&&"speechSynthesis" in window){try{window.speechSynthesis.cancel()}catch(e){}}};
 var talk=["Hee hee! 😄","I love mangoes! 🥭","Crocodiles are big! 🐊","Be clever! 💡","Hello friend! 👋"];
 $("jackal").onclick=function(){var t=talk[Math.floor(Math.random()*talk.length)];$("bubble").textContent=t;beep(true);speak(t.replace(/[^\w !']/g,""))};
+(function(){
+  var data=[["🇧🇩","Bangladesh"],["?","Coming soon"],["?","Coming soon"],["?","Coming soon"],["?","Coming soon"]];
+  data.forEach(function(d){var e=document.createElement("div");e.className="stamp";e.innerHTML="<span>"+d[0]+"</span>"+d[1];$("stamps").appendChild(e);stampEls.push(e)});
+})();
 renderLevels();setScene(0,true);
 
 /* optional real video: put story.mp4 next to index.html */
