@@ -37,7 +37,7 @@ nav button{
 nav button:nth-child(1){background:var(--red)}nav button:nth-child(2){background:var(--blue)}
 nav button:nth-child(3){background:var(--green)}nav button:nth-child(4){background:var(--purple)}
 nav button:nth-child(5){background:var(--orange)}nav button:nth-child(6){background:var(--pink)}
-nav button:nth-child(7){background:var(--ink)}
+nav button:nth-child(7){background:var(--ink)}nav button:nth-child(8){background:var(--green-d)}
 nav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 nav button.active{outline:4px solid #fff;transform:scale(1.07)}
 main{max-width:900px;margin:0 auto;padding:18px 12px 60px}
@@ -186,6 +186,12 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
     </div>
   </div>
 
+  <div class="card y">
+    <h2>👨‍👩‍👧 Made for kids, trusted by parents</h2>
+    <p>Kids watch, play and make friends. Parents sign up, stay close and see their child's progress. Every session has a Suzu teacher.</p>
+    <p><button class="btn green" data-go="parents">See the parent view</button></p>
+  </div>
+
   <div class="card g">
     <h2>🔁 The weekly loop</h2>
     <ol class="clean">
@@ -277,6 +283,45 @@ footer{text-align:center;color:#5c6070;font-size:12px;padding:20px 14px}
   <div class="card y">
     <h2>🏆 Storyteller of the month</h2>
     <p>The most-watched or most-loved story earns a Zoom session with the kids. A "teacher's pick" can also be chosen, so storytellers with small networks are not left out.</p>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<section id="parents">
+  <div class="card b">
+    <h2>👨‍👩‍👧 For parents and carers</h2>
+    <p>BRIDGE Stories is made for kids, and designed so parents can feel confident and take part.</p>
+    <div class="grid">
+      <div class="card"><h3>📚 What your child learns</h3><p class="muted">Listening, new words and speaking, through stories and games. Also a look at cultures from around the world.</p></div>
+      <div class="card"><h3>🏠 Watch together</h3><p class="muted">Watch the weekly story as a family and talk about the question of the week. Choose the level that suits your child.</p></div>
+      <div class="card"><h3>⭐ See the progress</h3><p class="muted">Stars and badges show what your child has done each week. Replies from the storyteller keep them motivated.</p></div>
+    </div>
+  </div>
+
+  <div class="card g">
+    <h2>🛡 Safe by design</h2>
+    <ul class="clean">
+      <li>A Suzu English teacher is in every Zoom session, with a university student as co-host.</li>
+      <li>Small groups (about 6-10 kids). The link is shared only inside BRIDGE.</li>
+      <li>Parents sign up their child and stay nearby for younger kids.</li>
+      <li>Comments are checked by teachers. First names only.</li>
+      <li>No recording or photos without parent consent.</li>
+    </ul>
+  </div>
+
+  <div class="card y">
+    <h2>🙋 How parents take part</h2>
+    <ol class="clean">
+      <li>Watch the story with your child.</li>
+      <li>Help them unlock the puzzle with the secret word.</li>
+      <li>Sign up for the Zoom session and stay nearby.</li>
+      <li>Tell us what you think, so the community grows with you.</li>
+    </ol>
+    <label for="pf">What would you like your child to get from BRIDGE?</label>
+    <textarea id="pf" rows="3" placeholder="Write here"></textarea>
+    <p><button class="btn" id="pfsend">Send feedback</button></p>
+    <p id="pfmsg" class="ok"></p>
+    <p class="muted">Nothing is sent or saved in this demo. Open to mums, dads and other carers.</p>
   </div>
 </section>
 
@@ -382,7 +427,7 @@ function confetti(n){
 }
 
 /* navigation */
-var pages=[["home","🏠 Home"],["story","🎬 Story"],["puzzle","🧩 Puzzle"],["tellers","🌍 Storytellers"],["zoom","💻 Zoom"],["share","📝 Share"],["fants","🔧 FANTS"]];
+var pages=[["home","🏠 Home"],["story","🎬 Story"],["puzzle","🧩 Puzzle"],["tellers","🌍 Storytellers"],["parents","👨‍👩‍👧 For parents"],["zoom","💻 Zoom"],["share","📝 Share"],["fants","🔧 FANTS"]];
 var nav=$("nav");
 function show(id){
   pages.forEach(function(p){$(p[0]).classList.toggle("active",p[0]===id)});
@@ -574,6 +619,11 @@ $("ssend").onclick=function(){
   if(!$("sn").value.trim()||!$("ss").value.trim()){alert("Please add your name and a story.");return}
   if(!$("sk").checked){alert("Please tick the permission box.");return}
   $("smsg").textContent="Thank you! In a real version, a teacher would review your story and contact you about the next steps.";confetti(18);beep(true);
+};
+
+$("pfsend").onclick=function(){
+  if(!$("pf").value.trim()){alert("Please write something first.");return}
+  $("pfmsg").textContent="Thank you! In a real version, this would go to the BRIDGE team.";confetti(14);beep(true);
 };
 
 show("home");
